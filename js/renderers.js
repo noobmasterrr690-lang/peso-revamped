@@ -1163,7 +1163,7 @@ export function renderLandingPage(state, activeAuthTab = 'register') {
     <div class="landing-container">
       <!-- HERO BANNER -->
       <section class="landing-hero" aria-label="Welcome to PESO">
-        <div class="landing-badge">Personal Expense &amp; Savings Organizer</div>
+        <div class="landing-badge">Personal Expense &amp; Spending Organizer</div>
         <h1 class="landing-title">Stretch your student allowance without the stress.</h1>
         <p class="landing-lead">
           Manage your daily pocket cash, know how much is safe to spend today, and set aside savings so your allowance lasts all month.

@@ -196,7 +196,7 @@ class PesoApp {
 
     // Register Offline-First Service Worker for iOS & Android PWA Installation
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=11').then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=12').then((reg) => reg.update()).catch(() => {});
     }
 
     // Lock horizontal scrolling completely on mobile touch devices
