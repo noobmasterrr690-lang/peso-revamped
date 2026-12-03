@@ -3679,7 +3679,7 @@ class PesoApp {
 
     // Register Offline-First Service Worker for iOS & Android PWA Installation
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=12').then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=13').then((reg) => reg.update()).catch(() => {});
     }
 
     // Lock horizontal scrolling completely on mobile touch devices
@@ -4339,8 +4339,22 @@ class PesoApp {
   async openInstallShareModal() {
     if (!this.installShareDialog) return;
     await this.store.checkDatabaseConnection();
-    const dbStatus = this.store.getDatabaseStatus();
-    const shareUrl = dbStatus.lanUrl || window.location.origin;
+    const PUBLIC_LIVE_URL = 'https://noobmasterrr690-lang.github.io/peso-revamped/';
+    let shareUrl = PUBLIC_LIVE_URL;
+    try {
+      const host = window.location.hostname || '';
+      const proto = window.location.protocol || '';
+      const isPublicWeb =
+        (proto === 'https:' || proto === 'http:') &&
+        host !== 'localhost' &&
+        host !== '127.0.0.1' &&
+        !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+      if (isPublicWeb) {
+        shareUrl = new URL('./', window.location.href).href;
+      }
+    } catch {
+      shareUrl = PUBLIC_LIVE_URL;
+    }
     const qrSvg = renderQrCodeSvg(shareUrl, 164);
 
     const bodyEl = document.getElementById('install-share-modal-body');
@@ -4463,7 +4477,7 @@ class PesoApp {
       if (shareBtn) {
         shareBtn.addEventListener('click', async () => {
           const shareData = {
-            title: 'PESO — Student Cash & Allowance App',
+            title: 'PESO — Personal Expense & Spending Organizer',
             text: 'Track your student cash allowance, daily safe-to-spend limit, and savings goals on PESO:',
             url: shareUrl
           };
