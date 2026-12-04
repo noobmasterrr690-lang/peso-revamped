@@ -263,7 +263,7 @@ const guideHtml = `<!DOCTYPE html>
       </tr>
       <tr>
         <td><strong>1-Tap Quick Fill</strong></td>
-        <td>Buttons for common student campus expenses (Canteen ₱85, Jeep/LRT ₱30, Printing ₱25, Coffee ₱65, School Supplies ₱60). Fast logging with 1 click.</td>
+        <td>Buttons for common student campus expenses (Canteen ₱85, Transpo ₱30, Printing ₱25, Coffee ₱65, School Supplies ₱60). Fast logging with 1 click.</td>
       </tr>
       <tr>
         <td><strong>Category Limits &amp; Alerts</strong></td>

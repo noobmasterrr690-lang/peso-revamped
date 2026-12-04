@@ -73,7 +73,7 @@ export function getWalletBadge(walletId) {
 
 export const QUICK_EXPENSE_PRESETS = [
   { label: 'Canteen Meal (₱85)', title: 'Canteen Meal', amount: 85, category: 'food', wallet: 'cash' },
-  { label: 'Jeep / LRT Fare (₱30)', title: 'Jeepney / LRT Fare', amount: 30, category: 'transit', wallet: 'cash' },
+  { label: 'Transpo (₱30)', title: 'Transpo', amount: 30, category: 'transit', wallet: 'cash' },
   { label: 'Printing / Xerox (₱25)', title: 'Handout Printing', amount: 25, category: 'academic', wallet: 'cash' },
   { label: 'Coffee / Snack (₱65)', title: 'Coffee & Snack', amount: 65, category: 'food', wallet: 'cash' },
   { label: 'School Supplies (₱60)', title: 'Notebook & Pen', amount: 60, category: 'academic', wallet: 'cash' }
@@ -197,7 +197,7 @@ export function renderDashboardModule(state, metrics) {
                   name="title"
                   required
                   minlength="2"
-                  placeholder="e.g., Canteen lunch, Jeepney fare"
+                  placeholder="e.g., Canteen lunch, Transpo"
                 >
                 <div class="error-msg">Please enter what you spent on.</div>
               </div>
@@ -1191,7 +1191,7 @@ export function renderLandingPage(state, activeAuthTab = 'register') {
 
             <ul class="demo-feature-list">
               <li><strong>Pre-Funded Cash Wallet:</strong> Pocket cash on hand (₱6,000) and monthly allowance inflow (₱6,000).</li>
-              <li><strong>Real Student Expenses:</strong> Canteen meals, jeepney fares, thesis photocopying, and dorm utilities.</li>
+              <li><strong>Real Student Expenses:</strong> Canteen meals, transpo, thesis photocopying, and dorm utilities.</li>
               <li><strong>Live Safe-to-Spend:</strong> Daily spending limit calculated automatically from remaining budget and days.</li>
               <li><strong>Protected Savings Vaults:</strong> Thesis binding and emergency clinic buffers locked in escrow.</li>
             </ul>

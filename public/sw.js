@@ -2,7 +2,7 @@
  * PESO — Offline-First Service Worker for iOS & Android PWA Installation
  */
 
-const CACHE_NAME = 'peso-app-cache-v13';
+const CACHE_NAME = 'peso-app-cache-v14';
 const CORE_ASSETS = [
   './',
   './index.html',

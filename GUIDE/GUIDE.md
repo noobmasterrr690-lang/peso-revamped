@@ -42,7 +42,7 @@ The whole system runs on 3 simple, fail-proof accounting rules:
 | :--- | :--- |
 | **Daily Allowance Coach** | Shows the live **"Safe to Spend Today"** amount on the home screen, updating automatically every day. |
 | **Locked Savings Vaults** | A digital piggy bank. Protects money for thesis, lab manuals, dorm emergencies, or tuition by deducting it from daily cash. |
-| **1-Tap Quick Fill** | Instant 1-tap buttons for real student expenses (Canteen ₱85, Jeep/LRT ₱30, Printing ₱25, Coffee ₱65, School Supplies ₱60). Fast logging with no typing needed. |
+| **1-Tap Quick Fill** | Instant 1-tap buttons for real student expenses (Canteen ₱85, Transpo ₱30, Printing ₱25, Coffee ₱65, School Supplies ₱60). Fast logging with no typing needed. |
 | **Category Limits & Alerts** | Categorizes spending (Food, Transit, Academic, Dorm, Leisure). Visual indicators: Green (On track), Yellow (80% reached), Red (Over limit). |
 | **Receipt & CSV Export** | Generates an itemized printable receipt image (`.PNG`) and downloadable CSV report to show parents proof of expenses. |
 | **1-Click Student Demo Mode** | Teachers and panel members can test the full app immediately with realistic Philippine Peso data without having to sign up. |

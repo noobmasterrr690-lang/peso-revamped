@@ -23,7 +23,7 @@ export const EXPENSE_CATEGORIES = [
     code: 'CAT-02',
     name: 'Campus Transit',
     shortName: 'Campus Transit',
-    description: 'Jeepney, LRT/MRT, tricycle, student fare, Angkas/MoveIt'
+    description: 'Transpo, LRT/MRT, tricycle, jeepney, Angkas/MoveIt'
   },
   {
     id: 'academic',
@@ -62,7 +62,7 @@ export const INFLOW_TYPES = [
 
 export const DEFAULT_QUICK_PRESETS = [
   { id: 'qp-1', label: 'Canteen Meal (₱85)', title: 'Canteen Meal', amount: 85.00, category: 'food', wallet: 'cash' },
-  { id: 'qp-2', label: 'Jeep / LRT Fare (₱30)', title: 'Jeepney / LRT Fare', amount: 30.00, category: 'transit', wallet: 'cash' },
+  { id: 'qp-2', label: 'Transpo (₱30)', title: 'Transpo', amount: 30.00, category: 'transit', wallet: 'cash' },
   { id: 'qp-3', label: 'Printing / Xerox (₱25)', title: 'Handout Printing', amount: 25.00, category: 'academic', wallet: 'cash' },
   { id: 'qp-4', label: 'Coffee / Snack (₱65)', title: 'Coffee & Snack', amount: 65.00, category: 'food', wallet: 'cash' },
   { id: 'qp-5', label: 'School Supplies (₱60)', title: 'Notebook & Pen', amount: 60.00, category: 'academic', wallet: 'cash' }
@@ -196,7 +196,7 @@ export function createDemoLedgerState() {
       {
         id: 'exp-103',
         refId: 'EXP-301540',
-        title: 'LRT-2 Stored Value Beep Load & Jeepney Fares',
+        title: 'LRT-2 Stored Value Beep Load & Transpo',
         category: 'transit',
         wallet: 'cash',
         amount: 540.00,
@@ -801,6 +801,21 @@ export class LedgerStore {
     }
   }
 
+  normalizeLegacyPresets(parsed) {
+    if (!parsed || !Array.isArray(parsed.quickPresets)) return parsed;
+    parsed.quickPresets = parsed.quickPresets.map((p) => {
+      if (
+        p &&
+        p.id === 'qp-2' &&
+        (p.label === 'Jeep / LRT Fare (₱30)' || p.title === 'Jeepney / LRT Fare')
+      ) {
+        return { ...p, label: 'Transpo (₱30)', title: 'Transpo' };
+      }
+      return p;
+    });
+    return parsed;
+  }
+
   loadState() {
     try {
       const activeEmail = localStorage.getItem('PESO_ACTIVE_USER_EMAIL');
@@ -809,7 +824,7 @@ export class LedgerStore {
         if (rawUser) {
           const parsed = JSON.parse(rawUser);
           if (parsed && parsed.initialBalance && Array.isArray(parsed.expenses)) {
-            return parsed;
+            return this.normalizeLegacyPresets(parsed);
           }
         }
       }
@@ -817,7 +832,7 @@ export class LedgerStore {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.initialBalance && Array.isArray(parsed.expenses)) {
-          return parsed;
+          return this.normalizeLegacyPresets(parsed);
         }
       }
     } catch (e) {
@@ -990,6 +1005,8 @@ export class LedgerStore {
       userState = createDemoLedgerState();
       userState.student.fullName = matched.fullName;
       userState.student.email = matched.email;
+    } else {
+      this.normalizeLegacyPresets(userState);
     }
 
     userState.student.authenticated = true;
